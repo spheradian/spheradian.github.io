@@ -10,6 +10,7 @@ export const REPOSITORIES = [
   "mendsec/spheradian-workstation",
   "spheradian/.github",
   "spheradian/files",
+  "spheradian/spheradian.github.io",
 ];
 export const DESKTOP_ISSUE = 95;
 export const RENDERER_ISSUE = 114;
@@ -24,6 +25,11 @@ export function parseSteps(body, issue) {
       url: `${WEB}/${reference ? reference[1] : issue}`,
     };
   });
+}
+
+/** An item that points to an Issue is done when that Issue is closed as completed. */
+export function finishClosed(items, closedIssues) {
+  return items.map((item) => (closedIssues.has(item.url) ? { ...item, state: "done" } : item));
 }
 
 /** Turns a page of search results into merged changes, newest first. */
@@ -74,4 +80,12 @@ export async function fetchMerged(since, page = 1) {
   const query = ["is:pr", "is:merged", `merged:>=${since}`, ...REPOSITORIES.map((name) => `repo:${name}`)].join(" ");
   const parameters = new URLSearchParams({ q: query, sort: "updated", order: "desc", per_page: 100, page });
   return parseMerged((await get(`/search/issues?${parameters}`)).items);
+}
+
+/** The addresses of the newest 100 Issues of the desktop closed as completed. */
+export async function fetchClosedIssues() {
+  const parameters = new URLSearchParams({
+    q: `repo:${REPOSITORIES[0]} is:issue is:closed reason:completed`, sort: "updated", order: "desc", per_page: 100,
+  });
+  return new Set((await get(`/search/issues?${parameters}`)).items.map((issue) => issue.html_url));
 }

@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { addMerged, parseMerged, parseSteps, REPOSITORIES } from "../../docs/progress/github.js";
+import { addMerged, finishClosed, parseMerged, parseSteps, REPOSITORIES } from "../../docs/progress/github.js";
 
 const data = JSON.parse(readFileSync(new URL("../../docs/progress/data.json", import.meta.url)));
 
@@ -21,6 +21,11 @@ const result = (number, mergedAt, type = "User") => ({
   repository_url: "https://api.github.com/repos/spheradian/files",
   user: { type },
   pull_request: { merged_at: mergedAt },
+});
+
+test("an item is done when its Issue is closed, and the others keep their state", () => {
+  const items = [{ url: "a", state: "missing" }, { url: "b", state: "partial" }, { state: "missing" }];
+  assert.deepEqual(finishClosed(items, new Set(["a"])).map((item) => item.state), ["done", "partial", "missing"]);
 });
 
 test("only merged changes count, newest first", () => {

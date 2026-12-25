@@ -1,5 +1,5 @@
 // Draws the progress page: first from the saved copy, then from GitHub.
-import { addMerged, DESKTOP_ISSUE, fetchMerged, fetchSteps, RENDERER_ISSUE } from "./github.js";
+import { addMerged, DESKTOP_ISSUE, fetchClosedIssues, fetchMerged, fetchSteps, finishClosed, RENDERER_ISSUE } from "./github.js";
 
 const DAY = 24 * 60 * 60 * 1000;
 const STATE_NAMES = { done: "Done", partial: "In progress", missing: "Missing" };
@@ -65,6 +65,17 @@ function drawRelease(release, index) {
   return element("div", "", button, details);
 }
 
+// Only the first release follows the Issues. The items of the later ones share
+// Issues with other work, so they are edited by hand.
+function finishFirstRelease(data, closedIssues) {
+  const releases = data.releases.map((release) => (release.version !== "v0.1" ? release : {
+    ...release,
+    deliverables: finishClosed(release.deliverables, closedIssues),
+    gate: finishClosed(release.gate, closedIssues),
+  }));
+  return { ...data, releases };
+}
+
 function drawPlan({ today, releases }) {
   const first = itemsOf(releases.find((release) => release.version === "v0.1"));
   byId("first-done").textContent = countDone(first);
@@ -116,13 +127,15 @@ function drawActivity({ mergedPerDay, latest }) {
     element("li", "", link(change.title, change.url), element("span", "", `${change.repository} #${change.number}, ${formatDate(change.mergedAt)}`))));
 }
 
-async function refresh(saved) {
-  const [desktop, renderer, merged] = await Promise.allSettled([
-    fetchSteps(DESKTOP_ISSUE), fetchSteps(RENDERER_ISSUE), fetchMerged(saved.takenAt.slice(0, 10)),
+async function refresh(data) {
+  const saved = data.github;
+  const [desktop, renderer, merged, closed] = await Promise.allSettled([
+    fetchSteps(DESKTOP_ISSUE), fetchSteps(RENDERER_ISSUE), fetchMerged(saved.takenAt.slice(0, 10)), fetchClosedIssues(),
   ]);
   if (desktop.status === "fulfilled" && renderer.status === "fulfilled") drawSteps(desktop.value, renderer.value);
   if (merged.status === "fulfilled") drawActivity(addMerged(saved, merged.value));
-  return [desktop, renderer, merged].every((result) => result.status === "fulfilled");
+  if (closed.status === "fulfilled") drawPlan(finishFirstRelease(data, closed.value));
+  return [desktop, renderer, merged, closed].every((result) => result.status === "fulfilled");
 }
 
 async function main() {
@@ -133,8 +146,8 @@ async function main() {
   drawPlan(data);
   drawSteps(saved.desktopSteps, saved.rendererSteps);
   drawActivity(saved);
-  byId("source").textContent = (await refresh(saved))
-    ? "Steps and changes were read from GitHub just now. Releases are updated by hand."
+  byId("source").textContent = (await refresh(data))
+    ? "Steps, changes and finished items of v0.1 were read from GitHub just now. The other items are updated by hand."
     : `GitHub did not answer, so some numbers are from ${formatDate(saved.takenAt, { year: "numeric" })}.`;
 }
 
