@@ -27,7 +27,7 @@
     {
       "text": "Find and start applications",
       "state": "done",
-      "detail": "With the search or Alt+Tab, on the new desktop (--renderer=gles)",
+      "detail": "With the search or Alt+Tab, on the new desktop (--mode=2d)",
       "url": "https://github.com/spheradian/spheradian/pull/136"
     },
     {
@@ -162,7 +162,7 @@
         },
         {
           "text": "Taskbar with search",
-          "state": "partial",
+          "state": "done",
           "url": "https://github.com/spheradian/spheradian/issues/95"
         },
         {
