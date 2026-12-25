@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0B1020">
+<title>Spheradian: the Linux desktop that shows what you can trust</title>
+<meta name="description" content="Spheradian is a Linux workstation desktop, in development, where every window shows what protects it.">
+<link rel="canonical" href="https://spheradian.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Spheradian">
+<meta property="og:url" content="https://spheradian.github.io/">
+<meta property="og:title" content="The Linux desktop that shows what you can trust">
+<meta property="og:description" content="Spheradian is a Linux workstation desktop, in development, where every window shows what protects it.">
+<meta property="og:image" content="https://spheradian.github.io/brand/social-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="brand/spheradian-logo-small.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="home.css">
+<script type="module" src="home.js"></script>
+</head>
+<body>
+<header class="hero">
+  <svg class="sphere" viewBox="-500 -500 1000 1000" aria-hidden="true"><g id="arcs" fill="none" stroke="#f4efe4" stroke-width="1.2"></g></svg>
+  <nav class="wrap" aria-label="Site">
+    <a class="home" href="./"><img src="brand/spheradian-logo-transparent.svg" alt="" width="34" height="34">Spheradian</a>
+    <div><a href="progress/">Progress</a><a href="https://github.com/spheradian/spheradian">GitHub</a></div>
+  </nav>
+  <div class="wrap intro">
+    <h1>The Linux desktop that shows what you can trust</h1>
+    <div>
+      <p>Every window carries a badge drawn by the desktop, never by the application. The goal is one container per application, and a badge that says what really protects it. It is in development, and nothing is isolated yet.</p>
+      <p class="actions"><a class="button" href="progress/">See the progress</a><a class="button quiet" href="#run">Run it from source</a></p>
+    </div>
+  </div>
+  <figure class="wrap capture">
+    <img src="desktop.webp" width="1600" height="1000" fetchpriority="high" alt="The Spheradian desktop with Firefox and a terminal open. Each window has a yellow badge that reads UNTRUSTED // NETWORK. A menu bar is at the top and a taskbar at the bottom.">
+    <figcaption>Real capture, on a virtual screen: Firefox and the foot terminal. Today every application gets the same badge.</figcaption>
+  </figure>
+</header>
+<main>
+<section class="light" aria-labelledby="progress-title">
+  <div class="wrap status">
+    <h2 id="progress-title">On the way to the first release</h2>
+    <a href="progress/"><b><span id="release-done">4</span> of <span id="release-total">9</span></b><span>items of v0.1, real applications in a window</span><i class="meter"><i id="release-meter"></i></i></a>
+    <a href="progress/#steps"><b><span id="steps-done">10</span> of <span id="steps-total">16</span></b><span>steps of the fixed desktop</span><i class="meter"><i id="steps-meter"></i></i></a>
+  </div>
+</section>
+<section class="wrap levels" id="levels" aria-labelledby="levels-title">
+  <div class="heading">
+    <h2 id="levels-title">One glance tells you what an application can reach</h2>
+    <p>This is the design, and it arrives in steps from v0.3 on. Pick a level to see what its badge will promise. If a protection cannot be applied, the application does not open.</p>
+  </div>
+  <div class="picker" id="picker" role="group" aria-label="Level of protection"></div>
+  <div class="demo">
+    <div class="window" id="window" aria-hidden="true">
+      <div class="strip"><span class="badge" id="badge"></span><span id="app"></span><span class="seal"></span></div>
+      <div class="content" id="content"></div>
+    </div>
+    <dl aria-live="polite">
+      <div><dt>Network</dt><dd id="network"></dd></div>
+      <div><dt>Your files</dt><dd id="files"></dd></div>
+      <div><dt>Also</dt><dd id="also"></dd></div>
+    </dl>
+  </div>
+</section>
+<section class="panel">
+  <div class="wrap split">
+    <div>
+      <h2>A desktop you already know how to use</h2>
+      <p>Menu bar, taskbar, numbered workspaces, windows that move and resize. Productivity comes first, on modest hardware too.</p>
+      <p>Each window has one title bar, with its badge, its name and its buttons. A thin line in the colour of its level goes around it, and glows on the window you are using.</p>
+    </div>
+    <img src="window.webp" width="760" height="460" loading="lazy" alt="Detail of the real capture: a terminal in front of Firefox, with a yellow badge, its name and its buttons in one title bar">
+  </div>
+</section>
+<section class="wrap split facts">
+  <h2>Built to be checked</h2>
+  <ul>
+    <li><h3>Rust, with no unsafe code of its own</h3><p>The compositor is written on top of Smithay, and the compiler refuses <code>unsafe</code> in the project.</p></li>
+    <li><h3>Real applications in every test run</h3><p>foot, Firefox and a GTK application open, copy, paste and resize before a change is accepted.</p></li>
+    <li><h3>Decisions in the open</h3><p>Each large decision is written down with its reasons and costs. <a href="https://github.com/spheradian/spheradianos/tree/main/docs/adr">Read them</a>.</p></li>
+  </ul>
+</section>
+<section class="panel" id="run">
+  <div class="wrap split">
+    <div>
+      <h2>Try it on your Linux desktop</h2>
+      <p>There is no package yet. With Rust and the <a href="https://github.com/spheradian/spheradian#readme">system libraries</a> installed, it opens as a window on the desktop you already use.</p>
+    </div>
+    <div class="code"><button type="button" id="copy">Copy</button><pre tabindex="0"><code id="commands">git clone https://github.com/spheradian/spheradian.git
+cd spheradian
+cargo run --release --locked -- --renderer=gles --spawn=foot</code></pre></div>
+  </div>
+</section>
+<section class="wrap projects">
+  <h2>The project</h2>
+  <ul>
+    <li><a href="https://github.com/spheradian/spheradian">Spheradian</a><span>The desktop and its compositor</span></li>
+    <li><a href="https://github.com/spheradian/spheradianos">SpheradianOS</a><span>The Linux system that will start in it</span></li>
+    <li><a href="https://github.com/spheradian/files">Files</a><span>A concept for a file manager</span></li>
+    <li><a href="https://github.com/spheradian/spheradian/tree/main/docs/design">Design plan</a><span>Screens, interactions and rules, in 20 documents</span></li>
+    <li><a href="https://github.com/spheradian/spheradian/blob/main/CONTRIBUTING.md">Contributing</a><span>Small fixes can go straight to a pull request</span></li>
+  </ul>
+</section>
+</main>
+<footer><div class="wrap"><span>Apache-2.0</span><a href="progress/">Progress</a><a href="https://github.com/spheradian/spheradian/blob/main/SECURITY.md">Report a security problem</a><a href="https://github.com/spheradian">GitHub</a></div></footer>
+</body>
+</html>
