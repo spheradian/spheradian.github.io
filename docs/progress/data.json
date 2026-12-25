@@ -9,7 +9,7 @@
     {
       "text": "Move, resize, maximize and close",
       "state": "done",
-      "detail": "With the mouse, in windows that overlap",
+      "detail": "With the mouse or the keyboard, in windows that overlap",
       "url": "https://github.com/spheradian/spheradian/pull/98"
     },
     {
@@ -125,7 +125,7 @@
         },
         {
           "text": "NO ISOLATION badge",
-          "state": "missing",
+          "state": "done",
           "url": "https://github.com/spheradian/spheradian/issues/116"
         },
         {

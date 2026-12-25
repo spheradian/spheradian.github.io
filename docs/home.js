@@ -7,7 +7,7 @@ const LEVELS = [
   { name: "Isolated", badge: "ISOLATED // SANDBOX", mark: "●", color: "#4fd0ff", app: "Image editor", network: "None", files: "Only what you pick", also: "Cannot see other applications" },
   { name: "Trusted", badge: "TRUSTED // VERIFIED", mark: "■", color: "#4dff97", app: "Code editor", network: "Only the allowed destinations", files: "One work folder of its own", also: "Its image is signed, and checked before it starts" },
   { name: "Core vault", badge: "DOM0 // CORE-VAULT", mark: "★", color: "#d58aff", app: "Password manager", network: "None", files: "Its own encrypted store", also: "Accepts no copy from other levels" },
-  { name: "No isolation", badge: "NO ISOLATION", mark: "○", color: "#c3cad8", app: "Any other program", network: "Not limited", files: "Not limited", also: "Nothing protects you, and the badge says so" },
+  { name: "No isolation", badge: "NO ISOLATION", mark: "▽", color: "#c3cad8", app: "Any other program", network: "Not limited", files: "Not limited", also: "Nothing protects you, and the badge says so" },
 ];
 const byId = (id) => document.getElementById(id);
 
