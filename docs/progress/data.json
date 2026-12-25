@@ -287,7 +287,7 @@
     }
   ],
   "github": {
-    "takenAt": "2026-12-25T06:15:03.135Z",
+    "takenAt": "2026-12-25T15:23:18.929Z",
     "desktopSteps": [
       {
         "text": "Windows keep their own place and size, and overlap",
@@ -341,8 +341,13 @@
       },
       {
         "text": "Search for windows, workspaces and applications",
-        "done": false,
+        "done": true,
         "url": "https://github.com/spheradian/spheradian/issues/133"
+      },
+      {
+        "text": "Hide all windows and empty the clipboard",
+        "done": false,
+        "url": "https://github.com/spheradian/spheradian/issues/137"
       },
       {
         "text": "Battery in the taskbar",
@@ -412,9 +417,33 @@
       "2026-11-28": 9,
       "2026-11-29": 6,
       "2026-12-24": 40,
-      "2026-12-25": 21
+      "2026-12-25": 24
     },
     "latest": [
+      {
+        "repository": "spheradian",
+        "number": 136,
+        "title": "feat(desktop): start installed applications from the search",
+        "url": "https://github.com/spheradian/spheradian/pull/136",
+        "mergedAt": "2026-12-25T15:20:48Z",
+        "bot": false
+      },
+      {
+        "repository": "spheradian",
+        "number": 135,
+        "title": "feat(desktop): search windows and workspaces on the GLES desktop",
+        "url": "https://github.com/spheradian/spheradian/pull/135",
+        "mergedAt": "2026-12-25T06:30:26Z",
+        "bot": false
+      },
+      {
+        "repository": "spheradian",
+        "number": 134,
+        "title": "feat(site): show the development progress on the project site",
+        "url": "https://github.com/spheradian/spheradian/pull/134",
+        "mergedAt": "2026-12-25T06:21:32Z",
+        "bot": false
+      },
       {
         "repository": "spheradian",
         "number": 132,
@@ -445,30 +474,6 @@
         "title": "feat(desktop): show the cursors of applications on the GLES desktop",
         "url": "https://github.com/spheradian/spheradian/pull/128",
         "mergedAt": "2026-12-25T03:40:25Z",
-        "bot": false
-      },
-      {
-        "repository": "spheradian",
-        "number": 127,
-        "title": "feat(desktop): move and resize windows with the mouse on the GLES desktop",
-        "url": "https://github.com/spheradian/spheradian/pull/127",
-        "mergedAt": "2026-12-25T03:32:22Z",
-        "bot": false
-      },
-      {
-        "repository": "spheradian",
-        "number": 126,
-        "title": "feat(desktop): send the keyboard and the pointer to applications on the GLES desktop",
-        "url": "https://github.com/spheradian/spheradian/pull/126",
-        "mergedAt": "2026-12-25T03:26:38Z",
-        "bot": false
-      },
-      {
-        "repository": "spheradian",
-        "number": 125,
-        "title": "feat(desktop): show one title bar per window instead of two",
-        "url": "https://github.com/spheradian/spheradian/pull/125",
-        "mergedAt": "2026-12-25T01:37:09Z",
         "bot": false
       }
     ]

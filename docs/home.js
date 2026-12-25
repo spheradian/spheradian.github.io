@@ -1,3 +1,5 @@
+import { DESKTOP_ISSUE, fetchSteps } from "./progress/github.js";
+
 // The levels of ADR-020, section 5.2.
 const LEVELS = [
   { name: "Quarantine", badge: "DISP-RED // QUARANTINE", mark: "▲", color: "#ff6b76", app: "invoice.pdf", network: "Off, unless you turn it on", files: "None", also: "A new container every time, deleted when you close it" },
@@ -52,17 +54,20 @@ function drawSphere() {
   }));
 }
 
+function drawCount(name, states) {
+  const done = states.filter(Boolean).length;
+  byId(`${name}-done`).textContent = done;
+  byId(`${name}-total`).textContent = states.length;
+  byId(`${name}-meter`).style.width = `${(100 * done) / states.length}%`;
+}
+
+// First from the saved copy, then the steps from GitHub.
 async function drawProgress() {
   const { releases, github } = await (await fetch("progress/data.json")).json();
   const first = releases.find((release) => release.version === "v0.1");
-  const items = [...first.deliverables, ...first.gate].map((item) => item.state === "done");
-  const steps = github.desktopSteps.map((step) => step.done);
-  for (const [name, list] of [["release", items], ["steps", steps]]) {
-    const done = list.filter(Boolean).length;
-    byId(`${name}-done`).textContent = done;
-    byId(`${name}-total`).textContent = list.length;
-    byId(`${name}-meter`).style.width = `${(100 * done) / list.length}%`;
-  }
+  drawCount("release", [...first.deliverables, ...first.gate].map((item) => item.state === "done"));
+  drawCount("steps", github.desktopSteps.map((step) => step.done));
+  drawCount("steps", (await fetchSteps(DESKTOP_ISSUE)).map((step) => step.done));
 }
 
 byId("copy").addEventListener("click", async () => {
@@ -76,4 +81,4 @@ byId("copy").addEventListener("click", async () => {
 });
 drawLevels();
 drawSphere();
-drawProgress().catch(console.error);
+drawProgress().catch(console.warn);
