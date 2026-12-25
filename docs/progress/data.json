@@ -83,7 +83,7 @@
         },
         {
           "text": "README and site match the new direction",
-          "state": "partial",
+          "state": "done",
           "url": "https://github.com/spheradian/spheradian/issues/141"
         }
       ],
@@ -294,7 +294,7 @@
     }
   ],
   "github": {
-    "takenAt": "2026-12-25T15:47:06.955Z",
+    "takenAt": "2026-12-25T23:12:25.632Z",
     "desktopSteps": [
       {
         "text": "Windows keep their own place and size, and overlap",
@@ -333,7 +333,7 @@
       },
       {
         "text": "Applications that run without a container show NO ISOLATION",
-        "done": false,
+        "done": true,
         "url": "https://github.com/spheradian/spheradian/issues/116"
       },
       {
@@ -358,7 +358,7 @@
       },
       {
         "text": "Close and maximize windows with the keyboard on the GLES desktop",
-        "done": false,
+        "done": true,
         "url": "https://github.com/spheradian/spheradian/issues/140"
       },
       {
@@ -382,6 +382,16 @@
         "url": "https://github.com/spheradian/spheradian/issues/121"
       },
       {
+        "text": "The title strip hides on applications with their own title bar",
+        "done": true,
+        "url": "https://github.com/spheradian/spheradian/issues/147"
+      },
+      {
+        "text": "Settings menu",
+        "done": true,
+        "url": "https://github.com/spheradian/spheradian/issues/148"
+      },
+      {
         "text": "The fixed desktop is the default",
         "done": false,
         "url": "https://github.com/spheradian/spheradian/issues/95"
@@ -389,7 +399,7 @@
     ],
     "rendererSteps": [
       {
-        "text": "--renderer=gles opens the desktop with the background and the menu bar, and draws only when something changed",
+        "text": "--mode=2d opens the desktop with the background and the menu bar, and draws only when something changed",
         "done": true,
         "url": "https://github.com/spheradian/spheradian/issues/114"
       },
@@ -410,7 +420,7 @@
       },
       {
         "text": "The tests with real applications also run there, and --mode=2d uses it",
-        "done": false,
+        "done": true,
         "url": "https://github.com/spheradian/spheradian/issues/114"
       },
       {
@@ -429,63 +439,63 @@
       "2026-11-28": 9,
       "2026-11-29": 6,
       "2026-12-24": 40,
-      "2026-12-25": 31
+      "2026-12-25": 49
     },
     "latest": [
       {
-        "repository": "spheradian",
-        "number": 138,
-        "title": "feat(desktop): hide all windows from the search on the GLES desktop",
-        "url": "https://github.com/spheradian/spheradian/pull/138",
-        "mergedAt": "2026-12-25T15:38:05Z",
-        "bot": false
-      },
-      {
-        "repository": "files",
-        "number": 6,
-        "title": "docs: stop publishing the prototype as a page",
-        "url": "https://github.com/spheradian/files/pull/6",
-        "mergedAt": "2026-12-25T15:33:50Z",
-        "bot": false
-      },
-      {
-        "repository": ".github",
-        "number": 5,
-        "title": "docs: match the profile to the new site",
-        "url": "https://github.com/spheradian/.github/pull/5",
-        "mergedAt": "2026-12-25T15:33:38Z",
-        "bot": false
-      },
-      {
-        "repository": "spheradian.github.io",
-        "number": 3,
-        "title": "feat: read the steps of the home page from GitHub",
-        "url": "https://github.com/spheradian/spheradian.github.io/pull/3",
-        "mergedAt": "2026-12-25T15:33:27Z",
+        "repository": "spheradianos",
+        "number": 81,
+        "title": "docs(adr): keep the title strip off the content of a maximized window",
+        "url": "https://github.com/spheradian/spheradianos/pull/81",
+        "mergedAt": "2026-12-25T23:11:44Z",
         "bot": false
       },
       {
         "repository": "spheradian",
-        "number": 139,
-        "title": "chore(site): retire the old pages and lead to spheradian.github.io",
-        "url": "https://github.com/spheradian/spheradian/pull/139",
-        "mergedAt": "2026-12-25T15:32:20Z",
+        "number": 150,
+        "title": "feat(desktop): settings menu, with the title strip as its first setting",
+        "url": "https://github.com/spheradian/spheradian/pull/150",
+        "mergedAt": "2026-12-25T23:11:38Z",
+        "bot": false
+      },
+      {
+        "repository": "spheradian",
+        "number": 149,
+        "title": "feat(desktop): hide the title strip of applications with their own title bar",
+        "url": "https://github.com/spheradian/spheradian/pull/149",
+        "mergedAt": "2026-12-25T21:34:47Z",
+        "bot": false
+      },
+      {
+        "repository": "spheradian",
+        "number": 146,
+        "title": "feat(desktop): show NO ISOLATION on applications outside of a container",
+        "url": "https://github.com/spheradian/spheradian/pull/146",
+        "mergedAt": "2026-12-25T21:27:14Z",
         "bot": false
       },
       {
         "repository": "spheradianos",
-        "number": 74,
-        "title": "docs(security): keep security analysis in the private tracker",
-        "url": "https://github.com/spheradian/spheradianos/pull/74",
-        "mergedAt": "2026-12-25T15:31:32Z",
+        "number": 80,
+        "title": "docs(adr): let the title strip hide where the application has its own title bar",
+        "url": "https://github.com/spheradian/spheradianos/pull/80",
+        "mergedAt": "2026-12-25T21:27:08Z",
         "bot": false
       },
       {
         "repository": "spheradian.github.io",
-        "number": 2,
-        "title": "feat: add the home page and the progress page",
-        "url": "https://github.com/spheradian/spheradian.github.io/pull/2",
-        "mergedAt": "2026-12-25T15:21:40Z",
+        "number": 6,
+        "title": "fix: start the desktop with --mode=2d",
+        "url": "https://github.com/spheradian/spheradian.github.io/pull/6",
+        "mergedAt": "2026-12-25T17:19:55Z",
+        "bot": false
+      },
+      {
+        "repository": "spheradian",
+        "number": 145,
+        "title": "feat(desktop): open the fixed desktop with --mode=2d",
+        "url": "https://github.com/spheradian/spheradian/pull/145",
+        "mergedAt": "2026-12-25T17:19:48Z",
         "bot": false
       }
     ]
