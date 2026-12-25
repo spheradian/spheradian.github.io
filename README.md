@@ -9,6 +9,6 @@ The site of the [Spheradian desktop](https://github.com/spheradian/spheradian), 
 - In `docs/progress/data.json`, edit `today` and `releases` by hand when an item is finished. `node scripts/update-progress-data.mjs` renews the saved GitHub data, which the page shows only when the GitHub API does not answer.
 - Do not publish release dates.
 
-The browser demo and the design plan are in [spheradian/spheradian](https://github.com/spheradian/spheradian/tree/main/docs).
+The design plan is in [spheradian/spheradian](https://github.com/spheradian/spheradian/tree/main/docs).
 
 Licensed under [Apache-2.0](LICENSE).
