@@ -55,237 +55,58 @@
       "url": "https://github.com/spheradian/spheradian/issues/117"
     }
   ],
-  "releases": [
-    {
-      "version": "Preparation",
-      "name": "Set the ground",
-      "deliverables": [
-        {
-          "text": "Decisions recorded in the ADRs",
-          "state": "done",
-          "url": "https://github.com/spheradian/spheradianos/pull/57"
-        },
-        {
-          "text": "CI test with foot, Firefox and GTK",
-          "state": "done",
-          "url": "https://github.com/spheradian/spheradian/pull/94"
-        },
-        {
-          "text": "The same licence in every repository",
-          "state": "done",
-          "url": "https://github.com/spheradian/.github/pull/1"
-        },
-        {
-          "text": "README and site match the new direction",
-          "state": "missing"
-        }
-      ],
-      "gate": [
-        {
-          "text": "One task board, with only the first release open",
-          "state": "missing"
-        }
-      ]
-    },
-    {
-      "version": "v0.1",
-      "name": "Real applications in a window",
-      "deliverables": [
-        {
-          "text": "Wayland server apart from main.rs",
-          "state": "partial",
-          "url": "https://github.com/spheradian/spheradian/tree/main/src/wayland"
-        },
-        {
-          "text": "Copy and paste between applications",
-          "state": "done",
-          "url": "https://github.com/spheradian/spheradian/pull/60"
-        },
-        {
-          "text": "Menus, subsurfaces and cursor",
-          "state": "done",
-          "url": "https://github.com/spheradian/spheradian/pull/76"
-        },
-        {
-          "text": "Move, resize, maximize and close",
-          "state": "done",
-          "url": "https://github.com/spheradian/spheradian/pull/98"
-        },
-        {
-          "text": "Fixed 2D desktop",
-          "state": "partial",
-          "url": "https://github.com/spheradian/spheradian/issues/95"
-        },
-        {
-          "text": "NO ISOLATION badge",
-          "state": "missing",
-          "url": "https://github.com/spheradian/spheradian/issues/116"
-        },
-        {
-          "text": ".deb package and a 60-second video",
-          "state": "missing",
-          "url": "https://github.com/spheradian/spheradian/issues/29"
-        }
-      ],
-      "gate": [
-        {
-          "text": "foot, Firefox and GTK pass the automated test",
-          "state": "done",
-          "url": "https://github.com/spheradian/spheradian/pull/94"
-        },
-        {
-          "text": "Three outside people install the .deb without help",
-          "state": "missing"
-        }
-      ]
-    },
-    {
-      "version": "v0.2",
-      "name": "Daily-use session",
-      "deliverables": [
-        {
-          "text": "Its own session at the login screen",
-          "state": "missing",
-          "url": "https://github.com/spheradian/spheradian/issues/22"
-        },
-        {
-          "text": "Windows drawn by the GPU, without a CPU copy",
-          "state": "partial",
-          "url": "https://github.com/spheradian/spheradian/issues/114"
-        },
-        {
-          "text": "Taskbar with search",
-          "state": "partial",
-          "url": "https://github.com/spheradian/spheradian/issues/95"
-        },
-        {
-          "text": "Spherical transitions of at most 180 ms",
-          "state": "missing"
-        },
-        {
-          "text": "Screen lock, suspend, two monitors and ABNT2 keyboard",
-          "state": "missing"
-        },
-        {
-          "text": "Screen capture with consent, and X11 applications",
-          "state": "missing"
-        },
-        {
-          "text": "Proof of concept of the containers",
-          "state": "missing",
-          "url": "https://github.com/spheradian/spheradian/issues/117"
-        }
-      ],
-      "gate": [
-        {
-          "text": "Ten working days in a row of real work in it",
-          "state": "missing"
-        },
-        {
-          "text": "Idle, it uses less than 1% of a core",
-          "state": "missing"
-        },
-        {
-          "text": "After a failure, it returns to the login screen",
-          "state": "missing"
-        }
-      ]
-    },
-    {
-      "version": "v0.3",
-      "name": "One container per application",
-      "deliverables": [
-        {
-          "text": "A launcher that opens each application in its own container",
-          "state": "missing"
-        },
-        {
-          "text": "One Wayland connection per container",
-          "state": "missing"
-        },
-        {
-          "text": "Copy rules, and quarantine for files",
-          "state": "missing"
-        },
-        {
-          "text": "Recipes for six applications on two distributions",
-          "state": "missing"
-        }
-      ],
-      "gate": [
-        {
-          "text": "Tests prove the isolation between applications",
-          "state": "missing"
-        },
-        {
-          "text": "A false name does not change the colour",
-          "state": "missing"
-        },
-        {
-          "text": "Security review by an outside person",
-          "state": "missing"
-        },
-        {
-          "text": "Usability test with 5 to 8 people",
-          "state": "missing"
-        }
-      ]
-    },
-    {
-      "version": "v0.4",
-      "name": "SpheradianOS without installing",
-      "deliverables": [
-        {
-          "text": "An image that starts in the desktop of v0.3",
-          "state": "missing"
-        }
-      ],
-      "gate": [
-        {
-          "text": "Works on three real computers",
-          "state": "missing"
-        },
-        {
-          "text": "Memory, CPU and size are measured",
-          "state": "missing"
-        }
-      ]
-    },
-    {
-      "version": "v0.5",
-      "name": "Install and update",
-      "deliverables": [
-        {
-          "text": "Graphical installer",
-          "state": "missing",
-          "url": "https://github.com/spheradian/spheradianos/issues/11"
-        },
-        {
-          "text": "Immutable base with signed updates",
-          "state": "missing",
-          "url": "https://github.com/spheradian/spheradianos/issues/12"
-        },
-        {
-          "text": "TRUSTED and CORE-VAULT levels",
-          "state": "missing"
-        },
-        {
-          "text": "Free choice of distribution for each application",
-          "state": "missing"
-        }
-      ],
-      "gate": [
-        {
-          "text": "Install, update and roll back without a terminal",
-          "state": "missing"
-        },
-        {
-          "text": "An interrupted update still boots",
-          "state": "missing"
-        }
-      ]
-    }
-  ],
+  "release": {
+    "version": "v0.1",
+    "name": "Real applications in a window",
+    "deliverables": [
+      {
+        "text": "Wayland server apart from main.rs",
+        "state": "partial",
+        "url": "https://github.com/spheradian/spheradian/tree/main/src/wayland"
+      },
+      {
+        "text": "Copy and paste between applications",
+        "state": "done",
+        "url": "https://github.com/spheradian/spheradian/pull/60"
+      },
+      {
+        "text": "Menus, subsurfaces and cursor",
+        "state": "done",
+        "url": "https://github.com/spheradian/spheradian/pull/76"
+      },
+      {
+        "text": "Move, resize, maximize and close",
+        "state": "done",
+        "url": "https://github.com/spheradian/spheradian/pull/98"
+      },
+      {
+        "text": "Fixed 2D desktop",
+        "state": "partial",
+        "url": "https://github.com/spheradian/spheradian/issues/95"
+      },
+      {
+        "text": "NO ISOLATION badge",
+        "state": "missing",
+        "url": "https://github.com/spheradian/spheradian/issues/116"
+      },
+      {
+        "text": ".deb package and a 60-second video",
+        "state": "missing",
+        "url": "https://github.com/spheradian/spheradian/issues/29"
+      }
+    ],
+    "gate": [
+      {
+        "text": "foot, Firefox and GTK pass the automated test",
+        "state": "done",
+        "url": "https://github.com/spheradian/spheradian/pull/94"
+      },
+      {
+        "text": "Three outside people install the .deb without help",
+        "state": "missing"
+      }
+    ]
+  },
   "github": {
     "takenAt": "2026-12-25T06:15:03.135Z",
     "desktopSteps": [

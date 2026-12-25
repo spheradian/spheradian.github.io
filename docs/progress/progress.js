@@ -32,44 +32,12 @@ function listItem({ text, state, url, detail }) {
 }
 
 const countDone = (items) => items.filter((item) => item.state === "done").length;
-const itemsOf = (release) => [...release.deliverables, ...release.gate];
-
-function progressBar(items) {
-  const bar = element("span", "bar");
-  for (const state of ["done", "partial"]) {
-    const part = element("i", state);
-    part.style.width = `${(100 * items.filter((item) => item.state === state).length) / items.length}%`;
-    bar.append(part);
-  }
-  return bar;
-}
-
-function drawRelease(release, index) {
-  const items = itemsOf(release);
-  const button = element("button", "release",
-    element("span", "", element("strong", "", release.version), element("small", "", release.name)),
-    progressBar(items),
-    element("span", "tally", `${countDone(items)} of ${items.length} done`));
-  const details = element("div", "items",
-    element("div", "", element("h3", "", "Deliverables"), element("ul", "list", ...release.deliverables.map(listItem))),
-    element("div", "", element("h3", "", "Exit gate"), element("ul", "list", ...release.gate.map(listItem))));
-  details.id = `release-${index}`;
-  details.hidden = release.version !== "v0.1";
-  button.type = "button";
-  button.setAttribute("aria-controls", details.id);
-  button.ariaExpanded = String(!details.hidden);
-  button.addEventListener("click", () => {
-    details.hidden = !details.hidden;
-    button.ariaExpanded = String(!details.hidden);
-  });
-  return element("div", "", button, details);
-}
-
-function drawPlan({ today, releases }) {
-  const first = itemsOf(releases.find((release) => release.version === "v0.1"));
+function drawPlan({ today, release }) {
+  const first = [...release.deliverables, ...release.gate];
   byId("first-done").textContent = countDone(first);
   byId("first-total").textContent = first.length;
-  byId("release-list").replaceChildren(...releases.map(drawRelease));
+  byId("deliverables").replaceChildren(...release.deliverables.map(listItem));
+  byId("gate").replaceChildren(...release.gate.map(listItem));
   for (const state of Object.keys(STATE_NAMES)) {
     byId(`today-${state}`).replaceChildren(...today.filter((item) => item.state === state).map(listItem));
   }
@@ -134,7 +102,7 @@ async function main() {
   drawSteps(saved.desktopSteps, saved.rendererSteps);
   drawActivity(saved);
   byId("source").textContent = (await refresh(saved))
-    ? "Steps and changes were read from GitHub just now. Releases are updated by hand."
+    ? "Steps and changes were read from GitHub just now. The release is updated by hand."
     : `GitHub did not answer, so some numbers are from ${formatDate(saved.takenAt, { year: "numeric" })}.`;
 }
 

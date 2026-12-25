@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Renews the saved copy of the GitHub data in docs/progress/data.json. The page
-// shows it when the GitHub API does not answer. `today` and `releases` in that
+// shows it when the GitHub API does not answer. `today` and `release` in that
 // file are edited by hand, and this script leaves them as they are.
 import { readFileSync, writeFileSync } from "node:fs";
 import { addMerged, DESKTOP_ISSUE, fetchMerged, fetchSteps, RENDERER_ISSUE } from "../docs/progress/github.js";
