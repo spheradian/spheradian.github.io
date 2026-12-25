@@ -26,8 +26,9 @@ test("every page says its own address and limits what it can load", () => {
 });
 
 test("the home page starts with the numbers of the saved progress data", () => {
-  const { release, github } = JSON.parse(read("progress/data.json"));
-  const items = [...release.deliverables, ...release.gate];
+  const { releases, github } = JSON.parse(read("progress/data.json"));
+  const first = releases.find((release) => release.version === "v0.1");
+  const items = [...first.deliverables, ...first.gate];
   const expected = {
     "release-done": items.filter((item) => item.state === "done").length,
     "release-total": items.length,

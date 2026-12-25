@@ -53,8 +53,9 @@ function drawSphere() {
 }
 
 async function drawProgress() {
-  const { release, github } = await (await fetch("progress/data.json")).json();
-  const items = [...release.deliverables, ...release.gate].map((item) => item.state === "done");
+  const { releases, github } = await (await fetch("progress/data.json")).json();
+  const first = releases.find((release) => release.version === "v0.1");
+  const items = [...first.deliverables, ...first.gate].map((item) => item.state === "done");
   const steps = github.desktopSteps.map((step) => step.done);
   for (const [name, list] of [["release", items], ["steps", steps]]) {
     const done = list.filter(Boolean).length;

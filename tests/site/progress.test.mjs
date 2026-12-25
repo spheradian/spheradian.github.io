@@ -42,15 +42,16 @@ test("changes in the saved copy are not counted twice, and bots are not listed",
 
 test("the saved data is complete and links only to public repositories", () => {
   const states = new Set(["done", "partial", "missing"]);
-  const items = [...data.today, ...data.release.deliverables, ...data.release.gate];
+  const items = [...data.today, ...data.releases.flatMap((release) => [...release.deliverables, ...release.gate])];
   for (const item of items) assert.ok(item.text && states.has(item.state), JSON.stringify(item));
   for (const [, url] of JSON.stringify(data).matchAll(/"url":"([^"]+)"/g)) {
     assert.ok(REPOSITORIES.some((name) => url.startsWith(`https://github.com/${name}/`)), url);
   }
 });
 
-test("the page shows only the release in progress, without a date", () => {
-  assert.deepEqual(Object.keys(data).sort(), ["github", "release", "today"]);
-  assert.deepEqual(Object.keys(data.release).sort(), ["deliverables", "gate", "name", "version"]);
-  assert.doesNotMatch(JSON.stringify(data.release), /\b20\d\d\b/);
+test("the releases carry no dates, which are not public", () => {
+  for (const release of data.releases) {
+    assert.deepEqual(Object.keys(release).sort(), ["deliverables", "gate", "name", "version"]);
+    assert.doesNotMatch(JSON.stringify(release), /\b20\d\d\b/);
+  }
 });
