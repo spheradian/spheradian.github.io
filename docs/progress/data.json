@@ -27,7 +27,7 @@
     {
       "text": "Find and start applications",
       "state": "done",
-      "detail": "With the search or Alt+Tab, on the new desktop (--mode=2d)",
+      "detail": "With the search, and Alt+Tab goes through the windows",
       "url": "https://github.com/spheradian/spheradian/pull/136"
     },
     {
@@ -164,10 +164,6 @@
           "text": "Taskbar with search",
           "state": "done",
           "url": "https://github.com/spheradian/spheradian/issues/95"
-        },
-        {
-          "text": "Spherical transitions of at most 180 ms",
-          "state": "missing"
         },
         {
           "text": "Screen lock, suspend, two monitors and ABNT2 keyboard",
