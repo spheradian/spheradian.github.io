@@ -1,4 +1,4 @@
-import { DESKTOP_ISSUE, fetchSteps } from "./progress/github.js";
+import { DESKTOP_ISSUE, fetchClosedIssues, fetchSteps, finishClosed } from "./progress/github.js";
 
 // The levels of ADR-020, section 5.2.
 const LEVELS = [
@@ -61,13 +61,18 @@ function drawCount(name, states) {
   byId(`${name}-meter`).style.width = `${(100 * done) / states.length}%`;
 }
 
-// First from the saved copy, then the steps from GitHub.
+// First from the saved copy, then from GitHub.
 async function drawProgress() {
   const { releases, github } = await (await fetch("progress/data.json")).json();
   const first = releases.find((release) => release.version === "v0.1");
-  drawCount("release", [...first.deliverables, ...first.gate].map((item) => item.state === "done"));
+  const items = [...first.deliverables, ...first.gate];
+  const drawRelease = (list) => drawCount("release", list.map((item) => item.state === "done"));
+  drawRelease(items);
   drawCount("steps", github.desktopSteps.map((step) => step.done));
-  drawCount("steps", (await fetchSteps(DESKTOP_ISSUE)).map((step) => step.done));
+  await Promise.all([
+    fetchClosedIssues().then((closed) => drawRelease(finishClosed(items, closed))),
+    fetchSteps(DESKTOP_ISSUE).then((steps) => drawCount("steps", steps.map((step) => step.done))),
+  ]);
 }
 
 byId("copy").addEventListener("click", async () => {

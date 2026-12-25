@@ -25,6 +25,12 @@
       "url": "https://github.com/spheradian/spheradian/pull/76"
     },
     {
+      "text": "Find and start applications",
+      "state": "done",
+      "detail": "With the search or Alt+Tab, on the new desktop (--renderer=gles)",
+      "url": "https://github.com/spheradian/spheradian/pull/136"
+    },
+    {
       "text": "Start the image in a virtual machine",
       "state": "partial",
       "detail": "It starts, but ends in a terminal, without the desktop",
@@ -77,7 +83,8 @@
         },
         {
           "text": "README and site match the new direction",
-          "state": "missing"
+          "state": "partial",
+          "url": "https://github.com/spheradian/spheradian/issues/141"
         }
       ],
       "gate": [
@@ -287,7 +294,7 @@
     }
   ],
   "github": {
-    "takenAt": "2026-12-25T15:23:18.929Z",
+    "takenAt": "2026-12-25T15:47:06.955Z",
     "desktopSteps": [
       {
         "text": "Windows keep their own place and size, and overlap",
@@ -346,8 +353,13 @@
       },
       {
         "text": "Hide all windows and empty the clipboard",
-        "done": false,
+        "done": true,
         "url": "https://github.com/spheradian/spheradian/issues/137"
+      },
+      {
+        "text": "Close and maximize windows with the keyboard on the GLES desktop",
+        "done": false,
+        "url": "https://github.com/spheradian/spheradian/issues/140"
       },
       {
         "text": "Battery in the taskbar",
@@ -417,63 +429,63 @@
       "2026-11-28": 9,
       "2026-11-29": 6,
       "2026-12-24": 40,
-      "2026-12-25": 24
+      "2026-12-25": 31
     },
     "latest": [
       {
         "repository": "spheradian",
-        "number": 136,
-        "title": "feat(desktop): start installed applications from the search",
-        "url": "https://github.com/spheradian/spheradian/pull/136",
-        "mergedAt": "2026-12-25T15:20:48Z",
+        "number": 138,
+        "title": "feat(desktop): hide all windows from the search on the GLES desktop",
+        "url": "https://github.com/spheradian/spheradian/pull/138",
+        "mergedAt": "2026-12-25T15:38:05Z",
+        "bot": false
+      },
+      {
+        "repository": "files",
+        "number": 6,
+        "title": "docs: stop publishing the prototype as a page",
+        "url": "https://github.com/spheradian/files/pull/6",
+        "mergedAt": "2026-12-25T15:33:50Z",
+        "bot": false
+      },
+      {
+        "repository": ".github",
+        "number": 5,
+        "title": "docs: match the profile to the new site",
+        "url": "https://github.com/spheradian/.github/pull/5",
+        "mergedAt": "2026-12-25T15:33:38Z",
+        "bot": false
+      },
+      {
+        "repository": "spheradian.github.io",
+        "number": 3,
+        "title": "feat: read the steps of the home page from GitHub",
+        "url": "https://github.com/spheradian/spheradian.github.io/pull/3",
+        "mergedAt": "2026-12-25T15:33:27Z",
         "bot": false
       },
       {
         "repository": "spheradian",
-        "number": 135,
-        "title": "feat(desktop): search windows and workspaces on the GLES desktop",
-        "url": "https://github.com/spheradian/spheradian/pull/135",
-        "mergedAt": "2026-12-25T06:30:26Z",
+        "number": 139,
+        "title": "chore(site): retire the old pages and lead to spheradian.github.io",
+        "url": "https://github.com/spheradian/spheradian/pull/139",
+        "mergedAt": "2026-12-25T15:32:20Z",
         "bot": false
       },
       {
-        "repository": "spheradian",
-        "number": 134,
-        "title": "feat(site): show the development progress on the project site",
-        "url": "https://github.com/spheradian/spheradian/pull/134",
-        "mergedAt": "2026-12-25T06:21:32Z",
+        "repository": "spheradianos",
+        "number": 74,
+        "title": "docs(security): keep security analysis in the private tracker",
+        "url": "https://github.com/spheradian/spheradianos/pull/74",
+        "mergedAt": "2026-12-25T15:31:32Z",
         "bot": false
       },
       {
-        "repository": "spheradian",
-        "number": 132,
-        "title": "feat(desktop): switch windows with Alt+Tab on the GLES desktop",
-        "url": "https://github.com/spheradian/spheradian/pull/132",
-        "mergedAt": "2026-12-25T06:14:41Z",
-        "bot": false
-      },
-      {
-        "repository": "spheradian",
-        "number": 130,
-        "title": "test(desktop): use a terminal on the GLES desktop as a person would",
-        "url": "https://github.com/spheradian/spheradian/pull/130",
-        "mergedAt": "2026-12-25T04:12:46Z",
-        "bot": false
-      },
-      {
-        "repository": "spheradian",
-        "number": 129,
-        "title": "feat(desktop): show the taskbar and the workspaces on the GLES desktop",
-        "url": "https://github.com/spheradian/spheradian/pull/129",
-        "mergedAt": "2026-12-25T03:47:06Z",
-        "bot": false
-      },
-      {
-        "repository": "spheradian",
-        "number": 128,
-        "title": "feat(desktop): show the cursors of applications on the GLES desktop",
-        "url": "https://github.com/spheradian/spheradian/pull/128",
-        "mergedAt": "2026-12-25T03:40:25Z",
+        "repository": "spheradian.github.io",
+        "number": 2,
+        "title": "feat: add the home page and the progress page",
+        "url": "https://github.com/spheradian/spheradian.github.io/pull/2",
+        "mergedAt": "2026-12-25T15:21:40Z",
         "bot": false
       }
     ]
