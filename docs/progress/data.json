@@ -100,7 +100,7 @@
       "deliverables": [
         {
           "text": "Wayland server apart from main.rs",
-          "state": "partial",
+          "state": "done",
           "url": "https://github.com/spheradian/spheradian/tree/main/src/wayland"
         },
         {
@@ -290,7 +290,7 @@
     }
   ],
   "github": {
-    "takenAt": "2026-12-25T23:12:25.632Z",
+    "takenAt": "2026-12-26T00:02:06.276Z",
     "desktopSteps": [
       {
         "text": "Windows keep their own place and size, and overlap",
@@ -364,7 +364,7 @@
       },
       {
         "text": "Drawn with Smithay's GLES renderer instead of wgpu",
-        "done": false,
+        "done": true,
         "url": "https://github.com/spheradian/spheradian/issues/114"
       },
       {
@@ -389,13 +389,13 @@
       },
       {
         "text": "The fixed desktop is the default",
-        "done": false,
-        "url": "https://github.com/spheradian/spheradian/issues/95"
+        "done": true,
+        "url": "https://github.com/spheradian/spheradian/issues/153"
       }
     ],
     "rendererSteps": [
       {
-        "text": "--mode=2d opens the desktop with the background and the menu bar, and draws only when something changed",
+        "text": "The desktop opens with the background and the menu bar, and draws only when something changed",
         "done": true,
         "url": "https://github.com/spheradian/spheradian/issues/114"
       },
@@ -415,14 +415,14 @@
         "url": "https://github.com/spheradian/spheradian/issues/114"
       },
       {
-        "text": "The tests with real applications also run there, and --mode=2d uses it",
+        "text": "The tests with real applications also run there",
         "done": true,
         "url": "https://github.com/spheradian/spheradian/issues/114"
       },
       {
-        "text": "The flat mode leaves the wgpu scene, except in the browser demo",
-        "done": false,
-        "url": "https://github.com/spheradian/spheradian/issues/114"
+        "text": "The older flat mode leaves the program",
+        "done": true,
+        "url": "https://github.com/spheradian/spheradian/issues/155"
       }
     ],
     "mergedPerDay": {
@@ -435,9 +435,50 @@
       "2026-11-28": 9,
       "2026-11-29": 6,
       "2026-12-24": 40,
-      "2026-12-25": 49
+      "2026-12-25": 52,
+      "2026-12-26": 2
     },
     "latest": [
+      {
+        "repository": "spheradian",
+        "number": 156,
+        "title": "feat!: remove the sphere from the desktop",
+        "url": "https://github.com/spheradian/spheradian/pull/156",
+        "mergedAt": "2026-12-26T00:01:27Z",
+        "bot": false
+      },
+      {
+        "repository": "spheradianos",
+        "number": 83,
+        "title": "docs: keep the sphere in the boot animation only",
+        "url": "https://github.com/spheradian/spheradianos/pull/83",
+        "mergedAt": "2026-12-26T00:01:20Z",
+        "bot": false
+      },
+      {
+        "repository": "spheradian",
+        "number": 154,
+        "title": "feat(desktop): open the fixed desktop by default",
+        "url": "https://github.com/spheradian/spheradian/pull/154",
+        "mergedAt": "2026-12-25T23:35:21Z",
+        "bot": false
+      },
+      {
+        "repository": "spheradian.github.io",
+        "number": 7,
+        "title": "feat: show the NO ISOLATION badge in the captures",
+        "url": "https://github.com/spheradian/spheradian.github.io/pull/7",
+        "mergedAt": "2026-12-25T23:21:18Z",
+        "bot": false
+      },
+      {
+        "repository": "spheradian",
+        "number": 152,
+        "title": "fix(desktop): keep the title strip off the tabs of a maximized window",
+        "url": "https://github.com/spheradian/spheradian/pull/152",
+        "mergedAt": "2026-12-25T23:21:11Z",
+        "bot": false
+      },
       {
         "repository": "spheradianos",
         "number": 81,
@@ -452,46 +493,6 @@
         "title": "feat(desktop): settings menu, with the title strip as its first setting",
         "url": "https://github.com/spheradian/spheradian/pull/150",
         "mergedAt": "2026-12-25T23:11:38Z",
-        "bot": false
-      },
-      {
-        "repository": "spheradian",
-        "number": 149,
-        "title": "feat(desktop): hide the title strip of applications with their own title bar",
-        "url": "https://github.com/spheradian/spheradian/pull/149",
-        "mergedAt": "2026-12-25T21:34:47Z",
-        "bot": false
-      },
-      {
-        "repository": "spheradian",
-        "number": 146,
-        "title": "feat(desktop): show NO ISOLATION on applications outside of a container",
-        "url": "https://github.com/spheradian/spheradian/pull/146",
-        "mergedAt": "2026-12-25T21:27:14Z",
-        "bot": false
-      },
-      {
-        "repository": "spheradianos",
-        "number": 80,
-        "title": "docs(adr): let the title strip hide where the application has its own title bar",
-        "url": "https://github.com/spheradian/spheradianos/pull/80",
-        "mergedAt": "2026-12-25T21:27:08Z",
-        "bot": false
-      },
-      {
-        "repository": "spheradian.github.io",
-        "number": 6,
-        "title": "fix: start the desktop with --mode=2d",
-        "url": "https://github.com/spheradian/spheradian.github.io/pull/6",
-        "mergedAt": "2026-12-25T17:19:55Z",
-        "bot": false
-      },
-      {
-        "repository": "spheradian",
-        "number": 145,
-        "title": "feat(desktop): open the fixed desktop with --mode=2d",
-        "url": "https://github.com/spheradian/spheradian/pull/145",
-        "mergedAt": "2026-12-25T17:19:48Z",
         "bot": false
       }
     ]
