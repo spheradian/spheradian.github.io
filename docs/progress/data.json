@@ -44,8 +44,8 @@
     },
     {
       "text": "Download and install",
-      "state": "missing",
-      "detail": "No release yet: it has to be compiled",
+      "state": "partial",
+      "detail": "You can build a .deb for Debian 13 and Ubuntu 24.04. There is no download yet",
       "url": "https://github.com/spheradian/spheradian/issues/29"
     },
     {
@@ -130,7 +130,7 @@
         },
         {
           "text": ".deb package and a 60-second video",
-          "state": "missing",
+          "state": "partial",
           "url": "https://github.com/spheradian/spheradian/issues/29"
         }
       ],
@@ -290,7 +290,7 @@
     }
   ],
   "github": {
-    "takenAt": "2026-12-26T00:02:06.276Z",
+    "takenAt": "2026-12-26T00:13:35.447Z",
     "desktopSteps": [
       {
         "text": "Windows keep their own place and size, and overlap",
@@ -436,9 +436,25 @@
       "2026-11-29": 6,
       "2026-12-24": 40,
       "2026-12-25": 52,
-      "2026-12-26": 2
+      "2026-12-26": 4
     },
     "latest": [
+      {
+        "repository": "spheradian",
+        "number": 157,
+        "title": "feat: build a Debian package",
+        "url": "https://github.com/spheradian/spheradian/pull/157",
+        "mergedAt": "2026-12-26T00:12:52Z",
+        "bot": false
+      },
+      {
+        "repository": "spheradian.github.io",
+        "number": 8,
+        "title": "feat: present the desktop without the sphere",
+        "url": "https://github.com/spheradian/spheradian.github.io/pull/8",
+        "mergedAt": "2026-12-26T00:10:35Z",
+        "bot": false
+      },
       {
         "repository": "spheradian",
         "number": 156,
@@ -477,22 +493,6 @@
         "title": "fix(desktop): keep the title strip off the tabs of a maximized window",
         "url": "https://github.com/spheradian/spheradian/pull/152",
         "mergedAt": "2026-12-25T23:21:11Z",
-        "bot": false
-      },
-      {
-        "repository": "spheradianos",
-        "number": 81,
-        "title": "docs(adr): keep the title strip off the content of a maximized window",
-        "url": "https://github.com/spheradian/spheradianos/pull/81",
-        "mergedAt": "2026-12-25T23:11:44Z",
-        "bot": false
-      },
-      {
-        "repository": "spheradian",
-        "number": 150,
-        "title": "feat(desktop): settings menu, with the title strip as its first setting",
-        "url": "https://github.com/spheradian/spheradian/pull/150",
-        "mergedAt": "2026-12-25T23:11:38Z",
         "bot": false
       }
     ]
